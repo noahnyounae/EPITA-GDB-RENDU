@@ -1,0 +1,117 @@
+PREFIX lre:     <http://lre.epita.fr/kg/>
+PREFIX rdf:     <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX rdfs:    <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX xsd:     <http://www.w3.org/2001/XMLSchema#>
+PREFIX foaf:    <http://xmlns.com/foaf/0.1/>
+PREFIX dcterms: <http://purl.org/dc/terms/>
+
+# Q1 — Publications par équipe LRE
+SELECT ?equipe (COUNT(DISTINCT ?pub) AS ?nb_publications)
+WHERE {
+    ?r  a lre:Researcher ;
+        lre:memberOf ?eq_uri .
+    ?pub a lre:Publication ;
+         lre:authoredBy ?r .
+    BIND(STRAFTER(STR(?eq_uri), "team_") AS ?equipe)
+}
+GROUP BY ?equipe
+ORDER BY DESC(?nb_publications)
+
+# Q2 — Top 5 chercheurs les plus prolifiques
+SELECT ?nom ?equipe (COUNT(DISTINCT ?pub) AS ?nb_publications)
+WHERE {
+    ?r  a lre:Researcher ;
+        foaf:name ?nom ;
+        lre:memberOf ?eq_uri .
+    ?pub a lre:Publication ;
+         lre:authoredBy ?r .
+    BIND(STRAFTER(STR(?eq_uri), "team_") AS ?equipe)
+}
+GROUP BY ?nom ?equipe
+ORDER BY DESC(?nb_publications)
+LIMIT 5
+
+# Q3 — Chercheurs les mieux connectés intra-LRE
+SELECT ?nom ?equipe (COUNT(DISTINCT ?coauteur) AS ?nb_coauteurs_ec)
+WHERE {
+    ?r  a lre:Researcher ;
+        foaf:name ?nom ;
+        lre:memberOf ?eq_uri ;
+        lre:coAuthorOf ?coauteur .
+    ?coauteur lre:memberOf ?coq_uri .
+    FILTER(?r != ?coauteur)
+    BIND(STRAFTER(STR(?eq_uri), "team_") AS ?equipe)
+}
+GROUP BY ?nom ?equipe
+ORDER BY DESC(?nb_coauteurs_ec)
+
+# Q4 — Collaborations inter-équipes
+SELECT ?equipe1 ?equipe2 (COUNT(*) AS ?nb_collaborations)
+WHERE {
+    ?r1 a lre:Researcher ;
+        lre:memberOf ?eq1_uri ;
+        lre:coAuthorOf|^lre:coAuthorOf ?r2 .
+    ?r2 a lre:Researcher ;
+        lre:memberOf ?eq2_uri .
+    FILTER(STR(?eq1_uri) < STR(?eq2_uri))
+    BIND(STRAFTER(STR(?eq1_uri), "team_") AS ?equipe1)
+    BIND(STRAFTER(STR(?eq2_uri), "team_") AS ?equipe2)
+}
+GROUP BY ?equipe1 ?equipe2
+ORDER BY DESC(?nb_collaborations)
+
+# Q5 — Paires à 2 sauts jamais co-auteurs (candidats prédiction)
+SELECT DISTINCT ?nom1 ?equipe1 ?nom2 ?equipe2
+WHERE {
+    ?r1 a lre:Researcher ;
+        foaf:name ?nom1 ;
+        lre:memberOf ?eq1_uri ;
+        lre:coAuthorOf ?inter .
+    ?inter lre:memberOf ?eq_inter .
+    ?inter lre:coAuthorOf ?r2 .
+    ?r2 a lre:Researcher ;
+        foaf:name ?nom2 ;
+        lre:memberOf ?eq2_uri .
+    FILTER(?r1 != ?r2 && STR(?r1) < STR(?r2))
+    FILTER NOT EXISTS { ?r1 lre:coAuthorOf ?r2 }
+    BIND(STRAFTER(STR(?eq1_uri), "team_") AS ?equipe1)
+    BIND(STRAFTER(STR(?eq2_uri), "team_") AS ?equipe2)
+}
+LIMIT 20
+
+# Q6 — Top 10 venues les plus fréquentes
+SELECT ?venue (COUNT(DISTINCT ?pub) AS ?nb_publications)
+WHERE {
+    ?pub a lre:Publication ;
+         lre:publishedIn ?v_uri .
+    BIND(REPLACE(STRAFTER(STR(?v_uri), "venue_"), "_", " ") AS ?venue)
+}
+GROUP BY ?venue
+ORDER BY DESC(?nb_publications)
+LIMIT 10
+
+# Q7 — Évolution temporelle des publications
+SELECT ?annee (COUNT(DISTINCT ?pub) AS ?nb_publications)
+WHERE {
+    ?pub a lre:Publication ;
+         lre:inYear ?year_node .
+    ?year_node lre:value ?annee .
+    FILTER(?annee >= 2000)
+}
+GROUP BY ?annee
+ORDER BY ?annee
+
+# Q8 — Thèmes de recherche par équipe
+SELECT ?equipe ?theme (COUNT(DISTINCT ?pub) AS ?nb_publications)
+WHERE {
+    ?r   a lre:Researcher ;
+         lre:memberOf ?eq_uri .
+    ?pub a lre:Publication ;
+         lre:authoredBy ?r ;
+         lre:hasTopic ?t_uri .
+    ?t_uri rdfs:label ?theme .
+    BIND(STRAFTER(STR(?eq_uri), "team_") AS ?equipe)
+}
+GROUP BY ?equipe ?theme
+ORDER BY ?equipe DESC(?nb_publications)
+

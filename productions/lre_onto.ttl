@@ -1,0 +1,231 @@
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix foaf: <http://xmlns.com/foaf/0.1/> .
+@prefix lre: <http://lre.epita.fr/kg/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+lre:arrivalYear a owl:DatatypeProperty,
+        owl:FunctionalProperty ;
+    rdfs:label "année d'arrivée"@fr ;
+    rdfs:comment "Année d'arrivée du chercheur au LRE. Propriété fonctionnelle (une seule valeur)."@fr ;
+    rdfs:domain lre:Researcher ;
+    rdfs:isDefinedBy lre:ontology ;
+    rdfs:range xsd:integer .
+
+lre:clef a owl:DatatypeProperty,
+        owl:FunctionalProperty ;
+    rdfs:label "clef"@fr ;
+    rdfs:comment "Identifiant court du chercheur dans la liste LRE (ex: 'LD')."@fr ;
+    rdfs:domain lre:Researcher ;
+    rdfs:isDefinedBy lre:ontology ;
+    rdfs:range xsd:string .
+
+lre:coAuthorOf a owl:ObjectProperty,
+        owl:SymmetricProperty ;
+    rdfs:label "co-auteur de"@fr ;
+    rdfs:comment "Deux chercheurs ont co-signé au moins une publication. Propriété symétrique."@fr ;
+    rdfs:domain lre:Researcher ;
+    rdfs:isDefinedBy lre:ontology ;
+    rdfs:range lre:Researcher .
+
+lre:dblpPage a owl:DatatypeProperty ;
+    rdfs:label "page DBLP"@fr ;
+    rdfs:comment "URL de la page de profil DBLP du chercheur."@fr ;
+    rdfs:domain lre:Researcher ;
+    rdfs:isDefinedBy lre:ontology ;
+    rdfs:range xsd:anyURI .
+
+lre:hasTopic a owl:ObjectProperty ;
+    rdfs:label "a pour thème"@fr ;
+    rdfs:comment "Relie une publication à un thème de recherche (mot-clé de domaine)."@fr ;
+    rdfs:domain lre:Publication ;
+    rdfs:isDefinedBy lre:ontology ;
+    rdfs:range lre:Topic .
+
+lre:inYear a owl:FunctionalProperty,
+        owl:ObjectProperty ;
+    rdfs:label "publié en"@fr ;
+    rdfs:comment "Année de publication. Nœud lre:Year — pas un littéral."@fr ;
+    rdfs:domain lre:Publication ;
+    rdfs:isDefinedBy lre:ontology ;
+    rdfs:range lre:Year .
+
+lre:memberOf a owl:FunctionalProperty,
+        owl:ObjectProperty ;
+    rdfs:label "membre de"@fr ;
+    rdfs:comment "Équipe LRE à laquelle appartient le chercheur."@fr ;
+    rdfs:domain lre:Researcher ;
+    rdfs:isDefinedBy lre:ontology ;
+    rdfs:range lre:Team .
+
+lre:person_00_7894 owl:sameAs <https://dblp.org/pid/00/7894> .
+
+lre:person_06_2458 owl:sameAs <https://dblp.org/pid/06/2458> .
+
+lre:person_06_7130 owl:sameAs <https://dblp.org/pid/06/7130> .
+
+lre:person_08_7850 owl:sameAs <https://dblp.org/pid/08/7850> .
+
+lre:person_118_0800 owl:sameAs <https://dblp.org/pid/118/0800> .
+
+lre:person_121_6439 owl:sameAs <https://dblp.org/pid/121/6439> .
+
+lre:person_123_4711 owl:sameAs <https://dblp.org/pid/123/4711> .
+
+lre:person_125_0224 owl:sameAs <https://dblp.org/pid/125/0224> .
+
+lre:person_150_5004 owl:sameAs <https://dblp.org/pid/150/5004> .
+
+lre:person_150_7498 owl:sameAs <https://dblp.org/pid/150/7498> .
+
+lre:person_155_5080 owl:sameAs <https://dblp.org/pid/155/5080> .
+
+lre:person_15_5421 owl:sameAs <https://dblp.org/pid/15/5421> .
+
+lre:person_161_1010 owl:sameAs <https://dblp.org/pid/161/1010> .
+
+lre:person_162_5925 owl:sameAs <https://dblp.org/pid/162/5925> .
+
+lre:person_162_5965 owl:sameAs <https://dblp.org/pid/162/5965> .
+
+lre:person_166_8810 owl:sameAs <https://dblp.org/pid/166/8810> .
+
+lre:person_207_8207 owl:sameAs <https://dblp.org/pid/207/8207> .
+
+lre:person_219_7167 owl:sameAs <https://dblp.org/pid/219/7167> .
+
+lre:person_21_1499 owl:sameAs <https://dblp.org/pid/21/1499> .
+
+lre:person_221_9677 owl:sameAs <https://dblp.org/pid/221/9677> .
+
+lre:person_225_1596 owl:sameAs <https://dblp.org/pid/225/1596> .
+
+lre:person_225_6395 owl:sameAs <https://dblp.org/pid/225/6395> .
+
+lre:person_237_1676 owl:sameAs <https://dblp.org/pid/237/1676> .
+
+lre:person_247_5302 owl:sameAs <https://dblp.org/pid/247/5302> .
+
+lre:person_249_2543 owl:sameAs <https://dblp.org/pid/249/2543> .
+
+lre:person_25_4391 owl:sameAs <https://dblp.org/pid/25/4391> .
+
+lre:person_273_7211 owl:sameAs <https://dblp.org/pid/273/7211> .
+
+lre:person_274_2155 owl:sameAs <https://dblp.org/pid/274/2155> .
+
+lre:person_276_0757 owl:sameAs <https://dblp.org/pid/276/0757> .
+
+lre:person_314_5875 owl:sameAs <https://dblp.org/pid/314/5875> .
+
+lre:person_321_7746 owl:sameAs <https://dblp.org/pid/321/7746> .
+
+lre:person_354_0029 owl:sameAs <https://dblp.org/pid/354/0029> .
+
+lre:person_358_2836 owl:sameAs <https://dblp.org/pid/358/2836> .
+
+lre:person_373_0583 owl:sameAs <https://dblp.org/pid/373/0583> .
+
+lre:person_420_6553 owl:sameAs <https://dblp.org/pid/420/6553> .
+
+lre:person_42_3351 owl:sameAs <https://dblp.org/pid/42/3351> .
+
+lre:person_43_6032 owl:sameAs <https://dblp.org/pid/43/6032> .
+
+lre:person_44_8952 owl:sameAs <https://dblp.org/pid/44/8952> .
+
+lre:person_46_2965 owl:sameAs <https://dblp.org/pid/46/2965> .
+
+lre:person_53_9118 owl:sameAs <https://dblp.org/pid/53/9118> .
+
+lre:person_54_2358 owl:sameAs <https://dblp.org/pid/54/2358> .
+
+lre:person_69_8990 owl:sameAs <https://dblp.org/pid/69/8990> .
+
+lre:person_83_6244 owl:sameAs <https://dblp.org/pid/83/6244> .
+
+lre:person_84_8053 owl:sameAs <https://dblp.org/pid/84/8053> .
+
+lre:person_87_4881 owl:sameAs <https://dblp.org/pid/87/4881> .
+
+lre:person_90_2799 owl:sameAs <https://dblp.org/pid/90/2799> .
+
+lre:pubType a owl:DatatypeProperty ;
+    rdfs:label "type de publication"@fr ;
+    rdfs:comment "Type DBLP de la publication (article, inproceedings, proceedings, etc.)."@fr ;
+    rdfs:domain lre:Publication ;
+    rdfs:isDefinedBy lre:ontology ;
+    rdfs:range xsd:string .
+
+lre:publishedIn a owl:FunctionalProperty,
+        owl:ObjectProperty ;
+    rdfs:label "publié dans"@fr ;
+    rdfs:comment "Journal ou conférence dans lequel la publication a été soumise."@fr ;
+    rdfs:domain lre:Publication ;
+    rdfs:isDefinedBy lre:ontology ;
+    rdfs:range lre:Venue .
+
+lre:value a owl:DatatypeProperty ;
+    rdfs:label "valeur"@fr ;
+    rdfs:comment "Valeur numérique d'un nœud Year (ex: 2022)."@fr ;
+    rdfs:domain lre:Year ;
+    rdfs:isDefinedBy lre:ontology ;
+    rdfs:range xsd:integer .
+
+dcterms:title rdfs:domain lre:Publication .
+
+foaf:name rdfs:domain lre:Researcher .
+
+lre:Team a owl:Class ;
+    rdfs:label "Équipe"@fr ;
+    rdfs:comment "Équipe de recherche du LRE (AA, IA, TIRF, SÉCUSYS, MNSHS)."@fr ;
+    rdfs:isDefinedBy lre:ontology .
+
+lre:Topic a owl:Class ;
+    rdfs:label "Thème"@fr ;
+    rdfs:comment "Thème de recherche (mot-clé de domaine extrait des titres de publication)."@fr ;
+    rdfs:isDefinedBy lre:ontology .
+
+lre:Venue a owl:Class ;
+    rdfs:label "Lieu de publication"@fr ;
+    rdfs:comment "Journal, conférence ou workshop dans lequel une publication a été publiée."@fr ;
+    rdfs:isDefinedBy lre:ontology .
+
+lre:authoredBy a owl:ObjectProperty ;
+    rdfs:label "rédigé par"@fr ;
+    rdfs:comment "Relie une publication à l'un de ses auteurs."@fr ;
+    rdfs:domain lre:Publication ;
+    rdfs:isDefinedBy lre:ontology ;
+    rdfs:range lre:Researcher ;
+    owl:inverseOf lre:hasAuthored .
+
+lre:hasAuthored a owl:ObjectProperty ;
+    rdfs:label "a rédigé"@fr ;
+    rdfs:comment "Inverse de lre:authoredBy — relie un chercheur à ses publications."@fr ;
+    rdfs:domain lre:Researcher ;
+    rdfs:isDefinedBy lre:ontology ;
+    rdfs:range lre:Publication ;
+    owl:inverseOf lre:authoredBy .
+
+lre:Year a owl:Class ;
+    rdfs:label "Année"@fr ;
+    rdfs:comment "Nœud représentant une année civile. Utilisé comme nœud (pas littéral) pour permettre la prédiction de liens par les modèles d'embedding."@fr ;
+    rdfs:isDefinedBy lre:ontology .
+
+lre:Publication a owl:Class ;
+    rdfs:label "Publication"@fr ;
+    rdfs:comment "Article, acte de conférence ou autre publication scientifique référencée dans DBLP."@fr ;
+    rdfs:isDefinedBy lre:ontology .
+
+lre:Researcher a owl:Class ;
+    rdfs:label "Chercheur"@fr ;
+    rdfs:comment "Enseignant-chercheur ou co-auteur. Les membres du LRE ont une équipe d'appartenance."@fr ;
+    rdfs:isDefinedBy lre:ontology ;
+    rdfs:subClassOf foaf:Person .
+
+lre:ontology a owl:Ontology ;
+    dcterms:description "Ontologie du graphe de connaissances du LRE (EPITA). Modélise les chercheurs, équipes, publications, venues et années."@fr ;
+    dcterms:title "LRE Knowledge Graph Ontology"@en ;
+    owl:versionInfo "1.0" .
+
